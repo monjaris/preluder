@@ -29,3 +29,4 @@ function test(name)
 end
 
 test("types")
+test("type_utils")

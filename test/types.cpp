@@ -1,13 +1,10 @@
-#include <print>
-#include "preluder/prelude.hpp"
-
-using namespace prelude;
+#include "include/shared.hpp"
 
 int main()
 {
-    constexpr bool same = concepts::is_same<
+    constexpr bool same = type_utils::is_same<
         std::size_t, types::usize
     >;
 
-    std::println("size_t == usize  -> ({})", same);
+    ::test(same);
 }

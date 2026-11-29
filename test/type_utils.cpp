@@ -1,6 +1,6 @@
 #include "include/shared.hpp"
 
-using namespace type_utils;
+using namespace typeutils;
 
 int main()
 {

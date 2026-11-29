@@ -2,7 +2,7 @@
 
 int main()
 {
-    constexpr bool same = type_utils::is_same<
+    constexpr bool same = typeutils::is_same<
         std::size_t, types::usize
     >;
 

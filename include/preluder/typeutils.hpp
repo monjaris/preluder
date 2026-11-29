@@ -2,7 +2,7 @@
 #include "detail/config.hpp"
 
 
-namespace prelude::type_utils
+namespace prelude::typeutils
 {
 
 // cast any type of value to target type at compile time

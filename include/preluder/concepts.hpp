@@ -1,6 +1,6 @@
 #pragma once
 #include "types.hpp"
-#include "type_utils.hpp"
+#include "typeutils.hpp"
 
 #if __cplusplus >= 202002L
 
@@ -10,11 +10,11 @@ namespace prelude::concepts
 
 
 // check if T and U are same type
-template<class T, class U> concept SamenessConcept = type_utils::is_same<T, U>;
+template<class T, class U> concept SamenessConcept = typeutils::is_same<T, U>;
 
 // check if T and U are same type (variadic)
 template<class T, class... U>
-concept AnySamenessConcept = type_utils::is_any_same<T, U...>;
+concept AnySamenessConcept = typeutils::is_any_same<T, U...>;
 
 
 template<class T> struct IsRef { constexpr static bool value = false; };
@@ -57,26 +57,26 @@ template<class T> using UnDeduce = UnDeduceImpl<T>::Type;
 
 template<class CharT>
 concept CharConcept = (
-    type_utils::is_any_same<CharT,
+    typeutils::is_any_same<CharT,
         types::char8, types::uchar8, types::char16, types::char32
     >
 );
 
 template<class IntT>
 concept IntConcept = (
-    type_utils::is_any_same<IntT,
+    typeutils::is_any_same<IntT,
         types::int8, types::int16, types::int32, types::int64
     >
 );
 
 template<class UintT>
 concept UintConcept = (
-    type_utils::is_any_same<UintT, types::uint8, types::uint16, types::uint32, types::uint64>
+    typeutils::is_any_same<UintT, types::uint8, types::uint16, types::uint32, types::uint64>
 );
 
 template<class FloatT>
 concept FloatConcept = (
-    type_utils::is_any_same<FloatT, types::real32, types::real64>
+    typeutils::is_any_same<FloatT, types::real32, types::real64>
 );
 
 }

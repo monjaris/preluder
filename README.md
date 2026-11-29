@@ -5,9 +5,14 @@ Why not prioritize minimalism of primitive features?
 You can take and drop the headers into your project. what you get:
 
 - types
-- type-utils
+- typeutils
 - concepts
 - bit-types
+
+### planned for future:
+- memutils
+- strutils
+- utils
 
 
 # License

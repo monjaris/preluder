@@ -1,12 +1,7 @@
 #pragma once
 #include "detail/config.hpp"
-
-
 namespace prelude::typeutils
 {
-
-// cast any type of value to target type at compile time
-template<class T> consteval auto& cast(const auto& value) { return static_cast<T>(value); }
 
 
 // whether T and U are the same types
@@ -14,31 +9,116 @@ template<class T, class U>
 inline constexpr bool is_same = false;
 template<class T> inline constexpr bool is_same<T, T> = true;
 
-
-// whether T and U... are the same types
+// whether T and U... have at least one common type
 template<class T, class... U>
 inline constexpr bool is_any_same = (is_same<T, U> || ...);
 
+// whether T and U... are all the same types
+template<class T, class... U>
+inline constexpr bool is_all_same = (is_same<T, U> && ...);
+
+
+
+namespace internal::typeutils {
+    template<class T> struct [[nodiscard]] IsClassT {
+        constexpr static bool VALUE = __is_class(T);
+    };
+
+    template<class T> struct [[nodiscard]] IsEnumT {
+        constexpr static bool VALUE = __is_enum(T);
+    };
+
+    template<class T> struct [[nodiscard]] IsEnumClassT {
+        constexpr static bool VALUE = __is_scoped_enum(T);
+    };
+
+    template<class T> struct [[nodiscard]] IsUnionT {
+        constexpr static bool VALUE = __is_union(T);
+    };
+
+
+    template<class T> struct [[nodiscard]] IsLvRefT { constexpr static bool VALUE = false; };
+    template<class T> struct [[nodiscard]] IsLvRefT<T&> { constexpr static bool VALUE = true; };
+    template<class T> struct [[nodiscard]] IsLvRefT<T&&> { constexpr static bool VALUE = false; };
+
+    template<class T> struct [[nodiscard]] IsRvRefT { constexpr static bool VALUE = false; };
+    template<class T> struct [[nodiscard]] IsRvRefT<T&> { constexpr static bool VALUE = false; };
+    template<class T> struct [[nodiscard]] IsRvRefT<T&&> { constexpr static bool VALUE = true; };
+
+
+
+    template<class T> struct [[nodiscard]] RmLvRefT { using Type = T; };
+    template<class T> struct [[nodiscard]] RmLvRefT<T&> { using Type = T; };
+
+    template<class T> struct [[nodiscard]] RmRvRefT { using Type = T; };
+    template<class T> struct [[nodiscard]] RmRvRefT<T&&> { using Type = T; };
+
+    template<class T> struct [[nodiscard]] RmAllRefT { using Type = T; };
+    template<class T> struct [[nodiscard]] RmAllRefT<T&> { using Type = T; };
+    template<class T> struct [[nodiscard]] RmAllRefT<T&&> { using Type = T; };
+
+    template<class T> struct [[nodiscard]] RmConstT { using Type = T; };
+    template<class T> struct [[nodiscard]] RmConstT<const T> { using Type = T; };
+
+    template<class T> struct [[nodiscard]] RmVolatileT { using Type = T; };
+    template<class T> struct [[nodiscard]] RmVolatileT<volatile T> { using Type = T; };
+
+    template<class T> struct [[nodiscard]] TypeWrapperT { using Type = T; };
+    template<class T> struct [[nodiscard]] EnumUnderlyingT { using Type = __underlying_type(T); };
+}
+
+
+// get underlying type of an enum
+template<class T> using EnumValueT = internal::typeutils::EnumUnderlyingT<T>::Type;
+
+// remove lvalue reference(&) from T
+template<class T> using RmLvRef = internal::typeutils::RmLvRefT<T>::Type;
+
+// remove rvalue reference(&&) from T
+template<class T> using RmRvRef = internal::typeutils::RmRvRefT<T>::Type;
+
+// remove both lvalue and rvalue reference from T
+template<class T> using RmAllRef = internal::typeutils::RmAllRefT<T>::Type;
+
+// remove both const from T
+template<class T> using RmConst = internal::typeutils::RmConstT<T>::Type;
+
+// remove both volatile from T
+template<class T> using RmVolatile = internal::typeutils::RmVolatileT<T>::Type;
+
+// remove all qualifiers(lvalue/rvalue reference, const and volatile) from T
+template<class T> using RmQuals = RmVolatile<RmConst<RmAllRef<T>>>;
+
+// wrap a type inside a class, useful for making template parameters explicit-only
+template<class T> using WrapType = internal::typeutils::TypeWrapperT<T>::Type;
+
+
 
 // whether T is a class
-template<class T>
-constexpr bool is_class = __is_class(T);
+template<class T> constexpr bool is_class = internal::typeutils::IsClassT<T>::VALUE;
 
 // whether T is an enum
-template<class T>
-constexpr bool is_enum = __is_enum(T);
+template<class T> constexpr bool is_enum = internal::typeutils::IsEnumT<T>::VALUE;
 
 // whether T is an enum class
-template<class T>
-constexpr bool is_enum_class = __is_scoped_enum(T);
+template<class T> constexpr bool is_enum_class = internal::typeutils::IsEnumClassT<T>::VALUE;
+
+// whether T is an enum class
+template<class T> constexpr bool is_union = internal::typeutils::IsUnionT<T>::VALUE;
 
 
-// get underlying type via compiler instrinct
-template<class T> using EnumValueT = __underlying_type(T);
+// whether T is an lvalue reference
+template<class T> constexpr inline bool is_lv_ref = internal::typeutils::IsLvRefT<T>::VALUE;
 
-// get integral value of an enum class member
-template<class EnumT, EnumValueT<EnumT> x>
-EnumT enum_v = static_cast<EnumT>(x);
+// whether T is an lvalue reference
+template<class T> constexpr inline bool is_rv_ref = internal::typeutils::IsRvRefT<T>::VALUE;
+
+// whether T is an lvalue reference
+template<class T> constexpr inline bool is_any_ref = is_lv_ref<T> || is_rv_ref<T>;
+
+
+// get integral value of an enumarator
+template<class EnumT, EnumValueT<EnumT> x> constexpr inline EnumT enum_v = static_cast<EnumT>(x);
 
 
 }

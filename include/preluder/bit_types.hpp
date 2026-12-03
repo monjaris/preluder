@@ -9,23 +9,23 @@
 
 #define PRELUDER_GEN_SIGNED_INTEGER_BIT_TYPE($NAME, $BITS)                \
     class $NAME {                                                \
-        BIT_INT(32) m = {};                                      \
+        BIT_INT($BITS) m = {};                                      \
     public:                                                      \
         constexpr $NAME () noexcept = default;                   \
-        constexpr $NAME (BIT_INT(32) x) noexcept: m(x) {}        \
+        constexpr $NAME (BIT_INT($BITS) x) noexcept: m(x) {}        \
                                                                  \
-        constexpr operator BIT_INT(32)() noexcept { return m; }  \
+        constexpr operator BIT_INT($BITS)() const noexcept { return m; }  \
     }                                                            \
 
 #define PRELUDER_GEN_UNSIGNED_INTEGER_BIT_TYPE($NAME, $BITS)                       \
     class $NAME {                                                         \
-        unsigned BIT_INT(32) m = {};                                      \
+        unsigned BIT_INT($BITS) m = {};                                      \
     public:                                                               \
         constexpr $NAME () noexcept = default;                            \
-        constexpr $NAME (unsigned BIT_INT(32) x) noexcept: m(x) {}        \
-        constexpr $NAME (BIT_INT(32) x) = delete;                         \
+        constexpr $NAME (unsigned BIT_INT($BITS) x) noexcept: m(x) {}        \
+        constexpr $NAME (BIT_INT($BITS) x) = delete;                         \
                                                                           \
-        constexpr operator unsigned BIT_INT(32)() noexcept { return m; }  \
+        constexpr operator unsigned BIT_INT($BITS)() const noexcept { return m; }  \
     }                                                                     \
 
 
@@ -36,7 +36,7 @@ namespace prelude::bit_types
 PRELUDER_GEN_SIGNED_INTEGER_BIT_TYPE(int8, 8);
 PRELUDER_GEN_SIGNED_INTEGER_BIT_TYPE(int16, 16);
 PRELUDER_GEN_SIGNED_INTEGER_BIT_TYPE(int32, 32);
-PRELUDER_GEN_SIGNED_INTEGER_BIT_TYPE(int64, 32);
+PRELUDER_GEN_SIGNED_INTEGER_BIT_TYPE(int64, 64);
 
 PRELUDER_GEN_UNSIGNED_INTEGER_BIT_TYPE(uint8, 8);
 PRELUDER_GEN_UNSIGNED_INTEGER_BIT_TYPE(uint16, 16);

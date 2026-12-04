@@ -118,23 +118,32 @@ template<class T> constexpr inline bool is_any_ref = is_lv_ref<T> || is_rv_ref<T
 
 
 
-// get integral value of an enumarator
-template<auto X, class EnumerT = EnumBaseT<decltype(X)>>
-constexpr inline EnumerT enumer_base = static_cast<EnumerT>(X);
-
-
-// cast an enumarator to another enum type (being compile-time is not guaranteed, see: enumCastCX)
-template<class ToEnumT>
-requires is_enum<ToEnumT> && is_enum<ToEnumT>
-ToEnumT enumCast(auto enumarator) {
-    return static_cast<ToEnumT>(enumer_base<enumarator>);
+// get integral value of an enumerator (being compile-time is not guaranteed, see: enumerValCX)
+template<class EnumerT>
+constexpr inline EnumerT enumerVal(EnumerT enumerator) {
+    return static_cast<EnumerT>(enumerator);
 }
 
-// cast an enumarator to another enum type, guaranteed to be compile time
+// get integral value of an enumerator, guaranteed to be compile time
+template<class EnumerT>
+consteval inline EnumerT enumerValCX(EnumerT enumerator) {
+    return static_cast<EnumerT>(enumerator);
+}
+
+
+
+// cast an enumerator to another enum type (being compile-time is not guaranteed, see: enumCastCX)
 template<class ToEnumT>
 requires is_enum<ToEnumT> && is_enum<ToEnumT>
-consteval ToEnumT enumCastCX(auto enumarator) {
-    return static_cast<ToEnumT>(enumer_base<enumarator>);
+constexpr ToEnumT enumerConv(auto enumerator) {
+    return static_cast<ToEnumT>(enumerVal(enumerator));
+}
+
+// cast an enumerator to another enum type, guaranteed to be compile time
+template<class ToEnumT>
+requires is_enum<ToEnumT> && is_enum<ToEnumT>
+consteval ToEnumT enumerConvCX(auto enumerator) {
+    return static_cast<ToEnumT>(enumerVal(enumerator));
 }
 
 

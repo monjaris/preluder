@@ -68,9 +68,6 @@ namespace internal::typeutils {
 }
 
 
-// get underlying type of an enum
-template<class T> using EnumValueT = internal::typeutils::EnumUnderlyingT<T>::Type;
-
 // remove lvalue reference(&) from T
 template<class T> using RmLvRef = internal::typeutils::RmLvRefT<T>::Type;
 
@@ -91,6 +88,9 @@ template<class T> using RmQuals = RmVolatile<RmConst<RmAllRef<T>>>;
 
 // wrap a type inside a class, useful for making template parameters explicit-only
 template<class T> using WrapType = internal::typeutils::TypeWrapperT<T>::Type;
+
+// get underlying type of an enum
+template<class T> using EnumBaseT = internal::typeutils::EnumUnderlyingT<T>::Type;
 
 
 
@@ -117,8 +117,16 @@ template<class T> constexpr inline bool is_rv_ref = internal::typeutils::IsRvRef
 template<class T> constexpr inline bool is_any_ref = is_lv_ref<T> || is_rv_ref<T>;
 
 
+
 // get integral value of an enumarator
-template<class EnumT, EnumValueT<EnumT> x> constexpr inline EnumT enum_v = static_cast<EnumT>(x);
+template<auto X, class EnumerT = EnumBaseT<decltype(X)>>
+constexpr inline EnumerT enumer_base = static_cast<EnumerT>(X);
+
+
+// cast an enumarator to another enum type
+template<class ToEnumT, auto X> requires is_enum<ToEnumT>
+constexpr inline ToEnumT enumer_cast = static_cast<ToEnumT>(enumer_base<X>);
+
 
 
 }

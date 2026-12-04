@@ -119,15 +119,13 @@ template<class T> constexpr inline bool is_any_ref = is_lv_ref<T> || is_rv_ref<T
 
 
 // get integral value of an enumerator (being compile-time is not guaranteed, see: enumerValCX)
-template<class EnumerT>
-constexpr inline EnumerT enumerVal(EnumerT enumerator) {
-    return static_cast<EnumerT>(enumerator);
+constexpr inline auto enumerVal(auto enumerator) -> EnumBaseT<decltype(enumerator)> {
+    return static_cast<EnumBaseT<decltype(enumerator)>>(enumerator);
 }
 
 // get integral value of an enumerator, guaranteed to be compile time
-template<class EnumerT>
-consteval inline EnumerT enumerValCX(EnumerT enumerator) {
-    return static_cast<EnumerT>(enumerator);
+consteval inline auto enumerValCX(auto enumerator) -> EnumBaseT<decltype(enumerator)> {
+    return static_cast<EnumBaseT<decltype(enumerator)>>(enumerator);
 }
 
 

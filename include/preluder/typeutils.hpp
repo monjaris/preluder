@@ -123,9 +123,20 @@ template<auto X, class EnumerT = EnumBaseT<decltype(X)>>
 constexpr inline EnumerT enumer_base = static_cast<EnumerT>(X);
 
 
-// cast an enumarator to another enum type
-template<class ToEnumT, auto X> requires is_enum<ToEnumT>
-constexpr inline ToEnumT enumer_cast = static_cast<ToEnumT>(enumer_base<X>);
+// cast an enumarator to another enum type (being compile-time is not guaranteed, see: enumCastCX)
+template<class ToEnumT>
+requires is_enum<ToEnumT> && is_enum<ToEnumT>
+ToEnumT enumCast(auto enumarator) {
+    return static_cast<ToEnumT>(enumer_base<enumarator>);
+}
+
+// cast an enumarator to another enum type, guaranteed to be compile time
+template<class ToEnumT>
+requires is_enum<ToEnumT> && is_enum<ToEnumT>
+consteval ToEnumT enumCastCX(auto enumarator) {
+    return static_cast<ToEnumT>(enumer_base<enumarator>);
+}
+
 
 
 

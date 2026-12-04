@@ -17,8 +17,8 @@ concept AnyEqConcept = typeutils::is_any_same<T, U...>;
 template<typename CharT>
 concept CharConcept = (
     typeutils::is_any_same<typeutils::RmQuals<CharT>,
-        types::ichar8, types::char16, types::char32,
-        unsigned char, wchar_t
+        char, unsigned char, wchar_t,
+        types::ichar8, types::char16, types::char32
     >
 );
 

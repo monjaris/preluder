@@ -7,16 +7,11 @@ namespace prelude::types {
     #define CAST static_cast
 #endif
 
-#if !defined PRLD_NO_NULLPTR_ALIAS
-    using nullptr_t = decltype(nullptr);
-#endif
-
 
 using usize  = decltype(sizeof(0));
 using isize  = decltype(static_cast<char*>(nullptr) - static_cast<char*>(nullptr));
 
-using ichar8 = signed char;
-using uchar8 = unsigned char;
+using char8 = char8_t;
 using char16 = char16_t;
 using char32 = char32_t;
 
@@ -30,16 +25,25 @@ using uint16 = __UINT16_TYPE__;
 using uint32 = __UINT32_TYPE__;
 using uint64 = __UINT64_TYPE__;
 
-using real32 = float;
-using real64 = double;
+#if !defined PRLD_NO_FLOAT_ALIAS
+    using real32 = float;
+    using real64 = double;
+
+    #if defined PRLD_FLOAT16
+        using real16 = _Float16;
+    #endif
+#endif
+
+#if !defined PRLD_NO_NULLPTR_ALIAS
+    using nullptr_t = decltype(nullptr);
+#endif
 
 
 
 #define ASSERT_TYPE_SIZE(TYPE, SIZE) \
     static_assert(sizeof(TYPE) == SIZE, #TYPE " must be " #SIZE " bytes");
 
-ASSERT_TYPE_SIZE(ichar8, 1);
-ASSERT_TYPE_SIZE(uchar8, 1);
+ASSERT_TYPE_SIZE(char8, 1);
 ASSERT_TYPE_SIZE(int8, 1);
 ASSERT_TYPE_SIZE(uint8, 1);
 

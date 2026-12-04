@@ -5,51 +5,84 @@
 namespace prelude::concepts
 {
 
+namespace tu = typeutils;
 
-// check if T and U are same type
+
+// resolves when T and U are the same types
 template<class T, class U> concept EqConcept = typeutils::is_same<T, U>;
 
-// check if T and U are same type (variadic)
+// resolves when T and U are the same types (variadic)
 template<class T, class... U>
 concept AnyEqConcept = typeutils::is_any_same<T, U...>;
 
+// resolves when T and U are the same types (variadic)
+template<class T, class... U>
+concept AllEqConcept = typeutils::is_all_same<T, U...>;
 
-template<typename CharT>
+
+
+// resolves when T is an lvalue reference
+template<class T>
+concept LvRefConcept = tu::is_lv_ref<T>;
+
+// resolves when T is an rvalue reference
+template<class T>
+concept RvRefConcept = tu::is_rv_ref<T>;
+
+// resolves when T is an lvalue or rvalue reference
+template<class T>
+concept AnyRefConcept = tu::is_any_ref<T>;
+
+
+
+// resolves when T is a character type
+template<class T>
 concept CharConcept = (
-    typeutils::is_any_same<typeutils::RmQuals<CharT>,
-        char, unsigned char, wchar_t,
-        types::ichar8, types::char16, types::char32
+    typeutils::is_any_same<typeutils::RmQuals<T>,
+        signed char, unsigned char, wchar_t,
+        types::char8, types::char16, types::char32
     >
 );
 
 
-template<typename IntT>
+// resolves when T is a signed integer type
+template<class T>
 concept IntConcept = (
-    typeutils::is_any_same<typeutils::RmQuals<IntT>,
+    typeutils::is_any_same<typeutils::RmQuals<T>,
         types::int8, types::int16, types::int32, types::int64
     >
 );
 
 
-template<typename UintT>
+// resolves when T is an unsigned integer type
+template<class T>
 concept UintConcept = (
-    typeutils::is_any_same<typeutils::RmQuals<UintT>,
+    typeutils::is_any_same<typeutils::RmQuals<T>,
         types::uint8, types::uint16, types::uint32, types::uint64
     >
 );
 
 
-template<typename FloatT>
+// resolves when T is a floating point type
+template<class T>
 concept FloatConcept = (
-    typeutils::is_any_same<typeutils::RmQuals<FloatT>,
+    typeutils::is_any_same<typeutils::RmQuals<T>,
         types::real32, types::real64
     >
 );
 
 
-template<typename NumericT>
+// resolves when T is a number type
+template<class T>
+concept AnyIntConcept = (
+    IntConcept<T> || UintConcept<T>
+);
+
+
+// resolves when T is a number type
+template<class T>
 concept NumericConcept = (
-    IntConcept<NumericT> || UintConcept<NumericT> || FloatConcept<NumericT>
+    IntConcept<T> || UintConcept<T> || FloatConcept<T>
 );
 
 

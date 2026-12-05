@@ -2,7 +2,7 @@
 set_project("preluder")
 add_rules("mode.debug", "mode.release")
 add_rules("plugin.compile_commands.autoupdate")
-set_languages("c++23")  -- all tests probably gonna use <print>
+set_languages("c++23")
 
 
 --- CONFIG

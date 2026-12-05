@@ -39,7 +39,7 @@ concept AnyRefConcept = tu::is_any_ref<T>;
 template<class T>
 concept CharConcept = (
     typeutils::is_any_same<typeutils::RmQuals<T>,
-        signed char, unsigned char, wchar_t,
+        char, signed char, unsigned char, wchar_t,
         types::char8, types::char16, types::char32
     >
 );

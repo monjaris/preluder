@@ -37,6 +37,23 @@ namespace internal::typeutils {
     };
 
 
+    template<class T, class... CtorArgs> struct [[nodiscard]] IsTrivConstructible {
+        constexpr static bool VALUE = __is_trivially_constructible(T, CtorArgs...);
+    };
+
+    template<class T> struct [[nodiscard]] IsTrivDestructible {
+        constexpr static bool VALUE = __is_trivially_destructible(T);
+    };
+
+    template<class T> struct [[nodiscard]] IsTrivCopyable {
+        constexpr static bool VALUE = __is_trivially_copyable(T);
+    };
+
+    template<class T, class U> struct [[nodiscard]] IsTrivAssignable {
+        constexpr static bool VALUE = __is_trivially_assignable(T, U);
+    };
+
+
     template<class T> struct [[nodiscard]] IsLvRefT { constexpr static bool VALUE = false; };
     template<class T> struct [[nodiscard]] IsLvRefT<T&> { constexpr static bool VALUE = true; };
     template<class T> struct [[nodiscard]] IsLvRefT<T&&> { constexpr static bool VALUE = false; };
@@ -44,7 +61,6 @@ namespace internal::typeutils {
     template<class T> struct [[nodiscard]] IsRvRefT { constexpr static bool VALUE = false; };
     template<class T> struct [[nodiscard]] IsRvRefT<T&> { constexpr static bool VALUE = false; };
     template<class T> struct [[nodiscard]] IsRvRefT<T&&> { constexpr static bool VALUE = true; };
-
 
 
     template<class T> struct [[nodiscard]] RmLvRefT { using Type = T; };
@@ -105,6 +121,24 @@ template<class T> constexpr bool is_enum_class = internal::typeutils::IsEnumClas
 
 // whether T is an enum class
 template<class T> constexpr bool is_union = internal::typeutils::IsUnionT<T>::VALUE;
+
+
+// whether T is trivially constructible
+template<class T, class... Args> constexpr inline bool is_triv_constructible = 
+    internal::typeutils::IsTrivConstructible<T>::VALUE
+;
+// whether T is trivially destructible
+template<class T> constexpr inline bool is_triv_destructible = 
+    internal::typeutils::IsTrivDestructible<T>::VALUE
+;
+// whether T is trivially copyable
+template<class T> constexpr inline bool is_triv_copyable = 
+    internal::typeutils::IsTrivCopyable<T>::VALUE
+;
+// whether T is trivially assignable to U
+template<class T, class U> constexpr inline bool is_triv_assignable = 
+    internal::typeutils::IsTrivAssignable<T, U>::VALUE
+;
 
 
 // whether T is an lvalue reference

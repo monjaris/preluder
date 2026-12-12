@@ -6,5 +6,5 @@ int main()
         std::size_t, types::usize
     >;
 
-    ::test(same);
+    TEST(same);
 }

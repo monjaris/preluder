@@ -11,7 +11,7 @@ int main()
     enum class Color { RED = 1, GREEN = 2, BLUE = 3 };
 
 
-    ::test(is_class<Cat>);
-    ::test(is_enum<Boolean>);
-    ::test(is_enum_class<Color>);
+    TEST(is_class<Cat>);
+    TEST(is_enum<Boolean>);
+    TEST(is_enum_class<Color>);
 }

@@ -1,6 +1,3 @@
-# Client
-.DS_Store
-
 # Build System
 /.cache/
 /.xmake/
@@ -10,6 +7,8 @@
 /*.so
 /*.a
 /*.o
+/*.debug
+/*.release
 
 # Scripts
 /run.sh

@@ -48,8 +48,6 @@ constexpr usize strLen(const CharT* str) {
         ++n;
     }
 
-    for (usize i=0;  str[i] == CharT{} && return n;  ++i);
-
     return n;
 }
 

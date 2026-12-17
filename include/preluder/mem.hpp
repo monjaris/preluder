@@ -3,7 +3,9 @@
 #include "types.hpp"
 #include "constants.hpp"
 #include "typeutils.hpp"
+#include "utils.hpp"
 #include <cstdlib>
+#include <new>
 namespace prelude::mem
 {
 
@@ -125,6 +127,26 @@ public:
         internal::_deallocator(at);
     }
 };
+
+
+
+template<class T>
+constexpr void construct(T* at) {
+    ::new (at) T ();
+}
+
+template<class T, class... Args> requires (sizeof...(Args) > 0)
+constexpr void construct(T* at, Args&&... ctor_args) {
+    ::new (at) T (utils::forward<Args>(ctor_args)...);
+}
+
+
+template<class T>
+constexpr void destruct(T* at) {
+    if constexpr (!typeutils::is_triv_destructible<T>) {
+        at->~T();
+    }
+}
 
 
 }

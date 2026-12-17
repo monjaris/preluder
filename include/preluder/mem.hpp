@@ -131,13 +131,13 @@ public:
 
 
 template<class T>
-constexpr void construct(T* at) {
-    ::new (at) T ();
+constexpr T* construct(T* at) {
+    return ::new (at) T ();
 }
 
 template<class T, class... Args> requires (sizeof...(Args) > 0)
-constexpr void construct(T* at, Args&&... ctor_args) {
-    ::new (at) T (utils::forward<Args>(ctor_args)...);
+constexpr T* construct(T* at, Args&&... ctor_args) {
+    return ::new (at) T (utils::forward<Args>(ctor_args)...);
 }
 
 
